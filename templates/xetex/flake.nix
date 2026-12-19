@@ -25,7 +25,7 @@
           mkScript = pkgs.writeShellScriptBin;
 
           tex = pkgs.texlive.withPackages (ps: [
-            ps.scheme-basic
+            ps.scheme-minimal
             ps.xetex
           ]);
 
