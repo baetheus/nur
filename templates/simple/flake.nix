@@ -26,8 +26,9 @@
         in
         {
           devShells.default = pkgs.mkShell {
-            packages = [
+            packages = with pkgs; [
               # Insert packages here
+              nil
 
               # Insert shell aliases here
               (mkScript "hello" "echo $MY_ENV")
