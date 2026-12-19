@@ -1,0 +1,25 @@
+% Color via dvipdfmx specials (XeTeX's backend)
+\def\colored#1#2{\special{color push #1}#2\special{color pop}}
+\def\red#1{\colored{rgb 0.8 0 0}{#1}}
+\def\blue#1{\colored{rgb 0 0 0.8}{#1}}
+
+\centerline{\bf Plain XeTeX sample}
+\bigskip
+
+\noindent This is \red{red}, this is \blue{blue}, and this is
+\colored{cmyk 0 1 1 0}{CMYK}.
+\bigskip
+
+% Table: \halign with rules
+\centerline{\vbox{\offinterlineskip
+  \halign{\vrule#&\strut\quad#\hfil\quad&\vrule#&\strut\quad\hfil#\quad&\vrule#\cr
+    \noalign{\hrule}
+    &\bf Item&&\bf Price&\cr
+    \noalign{\hrule}
+    &Apples&&1.20&\cr
+    &Pears&&\red{0.95}&\cr
+    &Plums&&\blue{2.40}&\cr
+    \noalign{\hrule}
+  }}}
+
+\bye
