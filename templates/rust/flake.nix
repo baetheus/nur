@@ -38,7 +38,8 @@
               nil
 
               # Insert shell aliases here
-              (mkScript "hello" "echo $MY_ENV")
+              (mkScript "build" ''cargo build "$@"'')
+              (mkScript "run" ''cargo run "$@"'')
             ];
 
             shellHook = ''
