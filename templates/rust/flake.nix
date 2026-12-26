@@ -2,43 +2,49 @@
   description = "CHANGE ME";
 
   inputs = {
-    flake-utils.url = "github:numtide/flake-utils";
+    flake-parts.url = "github:hercules-ci/flake-parts";
 
-    nixpkgs-stable.url = "github:nixos/nixpkgs/release-25.11";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/release-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nixpkgs.follows = "nixpkgs-stable";
 
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "utils";
-      };
-    };
+    rust-overlay.url = "github:oxalica/rust-overlay";
+    rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs @ { self, nixpkgs, utils, rust-overlay, ... }:
-    utils.lib.eachDefaultSystem (system: let
-      overlays = [ (import rust-overlay) ];
-      pkgs = import nixpkgs { inherit system overlays; };
-      rustToolchain = pkgs.pkgsBuildHost.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
-      mkScript = pkgs.writeShellScriptBin;
+  outputs =
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      # nixpkgs 26.11 dropped x86_64-darwin
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
 
-      shell = with pkgs; mkShell {
-        buildInputs = [ rustToolchain ];
-        packages = [
-          # Insert packages here
+      perSystem =
+        { pkgs, system, ... }:
+        let
+          mkScript = pkgs.writeShellScriptBin;
+          rustPkgs = pkgs.extend inputs.rust-overlay.overlays.default;
+          rustToolchain = rustPkgs.pkgs.pkgsBuildHost.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+        in
+        {
 
-          # Insert shell aliases here
-          (mkScript "hello" ''echo $MY_ENV'')
-        ];
+          devShells.default = pkgs.mkShell {
+            packages = with pkgs; [
+              # Insert packages here
+              rustToolchain
+              nil
 
-        shellHook = ''
-          export MY_ENV="world"
-        '';
-      };
-    in {
-      devShells.default = shell;
-    });
+              # Insert shell aliases here
+              (mkScript "hello" "echo $MY_ENV")
+            ];
+
+            shellHook = ''
+              export MY_ENV="world"
+            '';
+          };
+        };
+    };
 }
-

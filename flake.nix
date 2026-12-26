@@ -35,8 +35,8 @@
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       inputs.import-tree.filterNot (
-        p:
-        builtins.elem (builtins.baseNameOf p) [
+        path:
+        builtins.elem (builtins.baseNameOf path) [
           "secrets.nix"
           "flake.nix"
         ]
