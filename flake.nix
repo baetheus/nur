@@ -29,6 +29,9 @@
 
     noctalia.url = "github:noctalia-dev/noctalia-shell";
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
+
+    rig.url = "github:baetheus/rig";
+    rig.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

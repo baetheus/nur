@@ -263,6 +263,7 @@
         enable = true;
         package = pkgs.jujutsu;
         settings = {
+          ui.pager = "less -FRXK --mouse";
           user.name = brandon.name;
           user.email = brandon.email;
           # signing = {

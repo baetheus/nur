@@ -27,8 +27,16 @@
           nil
 
           # For vibing and questions I guess
-          claude-code
+          inputs'.rig.packages.rig
         ];
+        shellHook = ''
+          if [ -f .env ]; then
+            set -a
+            . ./.env
+            set +a
+          fi
+        '';
+
       };
     };
 }
