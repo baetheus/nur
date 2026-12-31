@@ -78,7 +78,7 @@ layout {
     }
 }
 
-spawn-at-startup "noctalia-shell"
+spawn-at-startup "noctalia"
 
 prefer-no-csd
 
@@ -107,8 +107,8 @@ window-rule {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return hotkey-overlay-title="Open a Terminal" { spawn "foot"; }
-    Mod+Space hotkey-overlay-title="Launch an Application" { spawn-sh "noctalia-shell ipc call launcher toggle"; }
-    Mod+Escape hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia-shell ipc call lockScreen lock"; }
+    Mod+Space hotkey-overlay-title="Launch an Application" { spawn-sh "noctalia ipc call launcher toggle"; }
+    Mod+Escape hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia ipc call lockScreen lock"; }
     Mod+Q repeat=false { close-window; }
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+E { quit; }
